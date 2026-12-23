@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Add Expense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="dashboard.html">Dashboard (Add)</a>
+      <a href="user.html">User Page (View / Update / Delete)</a>
+    </nav>
+
+    <h1>Dashboard - Create Expense</h1>
+
+    <form id="createForm" class="form-group">
+      <input type="text" id="category" placeholder="Category (e.g., Food)" required>
+      <input type="text" id="expenseName" placeholder="Expense Name (e.g., Dinner)" required>
+      <input type="number" id="price" placeholder="Price (₹)" required>
+      <button type="submit" class="btn-add">Submit (POST)</button>
+    </form>
+
+    <p id="statusMsg" style="color: green; font-weight: bold;"></p>
+  </div>
+
+  <script>
+    document.getElementById("createForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        category: document.getElementById("category").value,
+        expenseName: document.getElementById("expenseName").value,
+        price: document.getElementById("price").value
+      };
+
+      const res = await fetch("/api/expenses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        document.getElementById("statusMsg").innerText = "Expense Added! Check User Page.";
+        document.getElementById("createForm").reset();
+      }
+    });
+  </script>
+</body>
+</html>

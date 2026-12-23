@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Page - Manage Expenses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="dashboard.html">Dashboard (Add)</a>
+      <a href="user.html">User Page (View / Update / Delete)</a>
+    </nav>
+
+    <h1>User Page - Expense List</h1>
+
+    <!-- Update Form (Hidden until Edit is clicked) -->
+    <div id="editSection">
+      <h3>Update Expense</h3>
+      <form id="updateForm" class="form-group">
+        <input type="hidden" id="editId">
+        <input type="text" id="editCategory" required>
+        <input type="text" id="editName" required>
+        <input type="number" id="editPrice" required>
+        <button type="submit" class="btn-add">Save Update (PUT)</button>
+        <button type="button" onclick="cancelEdit()" style="background:#6c757d;">Cancel</button>
+      </form>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Category</th>
+          <th>Expense Name</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // 1. GET: Load all expenses when page opens
+    async function loadExpenses() {
+      const res = await fetch("/api/expenses");
+      const expenses = await res.json();
+
+      const tableBody = document.getElementById("tableBody");
+      tableBody.innerHTML = "";
+
+      expenses.forEach((item) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.id}</td>
+          <td>${item.category}</td>
+          <td>${item.expenseName}</td>
+          <td>₹${item.price}</td>
+          <td>
+            <button class="btn-edit" onclick="openEdit(${item.id}, '${item.category}', '${item.expenseName}', ${item.price})">Update</button>
+            <button class="btn-delete" onclick="deleteExpense(${item.id})">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Populate edit form
+    function openEdit(id, category, name, price) {
+      document.getElementById("editSection").style.display = "block";
+      document.getElementById("editId").value = id;
+      document.getElementById("editCategory").value = category;
+      document.getElementById("editName").value = name;
+      document.getElementById("editPrice").value = price;
+    }
+
+    function cancelEdit() {
+      document.getElementById("editSection").style.display = "none";
+    }
+
+    // 2. PUT: Send updated data to backend
+    document.getElementById("updateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+
+      const updatedData = {
+        category: document.getElementById("editCategory").value,
+        expenseName: document.getElementById("editName").value,
+        price: document.getElementById("editPrice").value
+      };
+
+      const res = await fetch(`/api/expenses/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedData)
+      });
+
+      if (res.ok) {
+        cancelEdit();
+        loadExpenses(); // Refresh table
+      }
+    });
+
+    // 3. DELETE: Remove item from backend
+    async function deleteExpense(id) {
+      const res = await fetch(`/api/expenses/${id}`, {
+        method: "DELETE"
+      });
+
+      if (res.ok) {
+        loadExpenses(); // Refresh table
+      }
+    }
+
+    // Initial load
+    loadExpenses();
+  </script>
+</body>
+</html>

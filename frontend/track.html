@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order - Mini E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h2>Order Tracking</h2>
+        <div>
+            <a href="index.html">Shop</a>
+            <a href="track.html">Track Order</a>
+            <a href="admin.html">Admin Panel</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>Track Your Ordered Item</h2>
+            <input type="text" id="trackInput" placeholder="Enter Tracking ID (e.g. ORD123456)">
+            <button class="btn btn-primary" onclick="trackOrder()">Track Order</button>
+            <div id="trackResult" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        async function trackOrder() {
+            const id = document.getElementById("trackInput").value.trim();
+            const resultDiv = document.getElementById("trackResult");
+            if (!id) return alert("Please enter a Tracking ID");
+
+            const res = await fetch(`http://localhost:5000/api/orders/${id}`);
+            if (!res.ok) {
+                resultDiv.innerHTML = `<p style="color:red;">Order not found. Check your Tracking ID.</p>`;
+                return;
+            }
+
+            const order = await res.json();
+            resultDiv.innerHTML = `
+                <div class="alert">
+                    <p><strong>Tracking ID:</strong> ${order.trackingId}</p>
+                    <p><strong>Customer:</strong> ${order.customerName}</p>
+                    <p><strong>Item:</strong> ${order.productName} (₹${order.price})</p>
+                    <p><strong>Order Date:</strong> ${order.date}</p>
+                    <p><strong>Status:</strong> ${order.status}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

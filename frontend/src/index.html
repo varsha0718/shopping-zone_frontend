@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop - Mini E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h2>MiniStore</h2>
+        <div>
+            <a href="index.html">Shop</a>
+            <a href="track.html">Track Order</a>
+            <a href="admin.html">Admin Panel</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Available Products</h1>
+        <div id="orderMessage"></div>
+        <div class="card-grid" id="productList"></div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api";
+
+        async function loadProducts() {
+            const res = await fetch(`${API_URL}/products`);
+            const products = await res.json();
+            const list = document.getElementById("productList");
+            list.innerHTML = products.map(p => `
+                <div class="card">
+                    <img src="${p.image}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <p>₹${p.price}</p>
+                    <button class="btn btn-primary" onclick="placeOrder('${p.name}', ${p.price})">Order Now</button>
+                </div>
+            `).join('');
+        }
+
+        async function placeOrder(productName, price) {
+            const customerName = prompt("Enter your name to confirm order:");
+            if (!customerName) return;
+
+            const res = await fetch(`${API_URL}/orders`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ customerName, productName, price })
+            });
+            const order = await res.json();
+
+            document.getElementById("orderMessage").innerHTML = `
+                <div class="alert">
+                    Order Placed! Your Tracking ID is: <strong>${order.trackingId}</strong> 
+                    (Save this ID to track your item in the Track Order page)
+                </div>
+            `;
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>

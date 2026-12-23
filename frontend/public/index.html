@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Zone - Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>Shopping Zone</h1>
+    <nav>
+      <a href="#products-section">Shop</a>
+      <a href="#cart-section">Cart (<span id="cart-count">0</span>)</a>
+      <a href="#track-section">Track Order</a>
+      <a href="admin.html" class="admin-link">Admin Panel</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Products Section -->
+    <section id="products-section">
+      <h2>Available Products</h2>
+      <div id="product-list" class="grid"></div>
+    </section>
+
+    <!-- Cart & Order Placement Section -->
+    <section id="cart-section" class="card-box">
+      <h2>Your Cart & Place Order</h2>
+      <div id="cart-items">Your cart is empty.</div>
+      <p class="total-text">Total: ₹<span id="cart-total">0</span></p>
+
+      <form id="order-form" class="form-group">
+        <input type="text" id="customer-name" placeholder="Your Full Name" required />
+        <input type="text" id="customer-address" placeholder="Delivery Address" required />
+        <button type="submit" class="btn-primary">Place Order</button>
+      </form>
+      <div id="order-confirmation"></div>
+    </section>
+
+    <!-- Order Tracking Section -->
+    <section id="track-section" class="card-box">
+      <h2>Track Your Order</h2>
+      <div class="track-bar">
+        <input type="text" id="track-id-input" placeholder="Enter Order ID (e.g., ORD123456)" />
+        <button id="track-btn" class="btn-secondary">Track</button>
+      </div>
+      <div id="track-result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

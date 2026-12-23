@@ -1,0 +1,23 @@
+import {useState} from "react"
+import axios from 'axios'
+import { data } from "react-router-dom"
+
+
+const MongoData=()=>{
+    const [data, setData] - useState('')
+    const addItem =()=>{
+
+
+    }
+    return(
+        <>
+        <input onChange={ (e)} => setData(e.target.value))/>
+        <br/>
+        {data}
+        <Button onClick-{addItem}>POST</Button>
+        </>
+
+    )
+
+}
+ export default MongoData

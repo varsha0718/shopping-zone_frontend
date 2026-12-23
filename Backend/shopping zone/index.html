@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Zone</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://unpkg.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-bar">
+    <span><i class='bx bx-envelope'></i> shoppingzone980@gmail.com</span>
+    <span><i class='bx bx-phone-call'></i> 9825390920</span>
+  </div>
+
+  <!-- Main Black Navbar -->
+  <header class="navbar">
+    <div class="logo" id="home-logo">
+      <span class="logo-blue">SHOPPING</span> <span class="logo-white">ZONE</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#" id="nav-home">HOME</a>
+      <a href="#products-section" id="nav-shop">SHOP</a>
+      <a href="#category-section">CATEGORY</a>
+    </nav>
+
+    <div class="nav-icons">
+      <div class="search-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Search items..." />
+      </div>
+      <i class='bx bx-search' id="search-btn" title="Search"></i>
+      <i class='bx bx-user' title="Account"></i>
+      <i class='bx bx-heart' title="Wishlist"></i>
+      <div class="cart-icon" id="cart-btn" title="Cart">
+        <i class='bx bx-shopping-bag'></i>
+        <span class="cart-badge" id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trending Category Section -->
+  <main class="container" id="category-section">
+    <h1 class="section-title">Trending Category</h1>
+    <div class="category-grid" id="category-grid"></div>
+
+    <!-- Products Section -->
+    <div class="products-header" id="products-section">
+      <h2 id="products-heading">All Featured Products</h2>
+      <button class="reset-btn" id="reset-filter-btn" style="display: none;">Show All</button>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Bag</h3>
+      <i class='bx bx-x' id="close-cart"></i>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: ₹<span id="cart-total">0</span></div>
+      <button class="checkout-btn" id="checkout-btn">Place Order</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

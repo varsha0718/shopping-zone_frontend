@@ -1,0 +1,21 @@
+import React,{ useEffect,useState} from 'react'
+const DataSharing=()=>{
+const[name,setName]= useState (sessionStorage.getItem("name") ||"")
+const handleChange = (e) => {
+setName(e.target.value)
+sessionStorage.setItem("name",e.target.value)
+//console.log(localStorage.getItem("name"))    
+}
+return(
+<>
+ <form>
+<input name="id" onChange={handleChange} value={storage.id}}/>
+<input name="name"onchange={handlechange} value={storage.name} />
+<input name="price" onchange={handlechange}value={storage.price} />
+<input name="desk" onchange={handlechange}value={storage.desK} />
+
+</form>
+</>
+)
+}
+export default DataSharing;
